@@ -122,26 +122,17 @@
   /* ---------- Featured screenshots tilt-in ---------- */
   var browsers = $$('.feature .browser, .shots .browser');
 
-  /* ---------- Hero showcase: fan out, follow the pointer, lift on scroll ---------- */
-  var showcase = $('.showcase');
-  var stage = $('.showcase-stage');
-  if (showcase) {
-    var openShowcase = function () { showcase.classList.add('is-open'); };
-    if (reduceMotion) openShowcase(); else setTimeout(openShowcase, 900);
-    if (finePointer && !reduceMotion) {
-      var hero = $('.hero');
-      hero.addEventListener('pointermove', function (e) {
-        var px = e.clientX / window.innerWidth - 0.5;
-        var py = e.clientY / window.innerHeight - 0.5;
-        stage.style.setProperty('--ty', (px * 10).toFixed(2) + 'deg');
-        stage.style.setProperty('--tx', (-py * 8).toFixed(2) + 'deg');
-      });
-      hero.addEventListener('pointerleave', function () {
-        stage.style.setProperty('--ty', '0deg');
-        stage.style.setProperty('--tx', '0deg');
-      });
-    }
-  }
+  /* ---------- Experience timeline ---------- */
+  var timeline = $('.timeline');
+  var jobItems = $$('.job');
+
+  /* ---------- Back to top ---------- */
+  var toTop = $('.to-top');
+  if (toTop) toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    var first = $('.brand') || $('a');
+    if (first) first.focus({ preventScroll: true });
+  });
 
   /* ---------- One rAF-throttled scroll handler for all scroll effects ---------- */
   var header = $('.site-header');
@@ -157,6 +148,10 @@
 
     header.classList.toggle('is-scrolled', y > 8);
     progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+    if (toTop) {
+      toTop.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+      toTop.classList.toggle('is-shown', y > vh * 0.9);
+    }
 
     if (reduceMotion) { ticking = false; return; }
 
@@ -166,7 +161,6 @@
       heroContent.style.transform = 'translateY(' + (h * 80) + 'px) scale(' + (1 - h * 0.06) + ')';
       heroContent.style.opacity = String(1 - h * 1.1);
     }
-    if (stage && y < vh * 1.5) stage.style.setProperty('--lift', (-y * 0.06).toFixed(1) + 'px');
 
     // about: words light up as the paragraph crosses the viewport
     if (scrubWords.length) {
@@ -181,9 +175,20 @@
       var sr = steps.getBoundingClientRect();
       var f = clamp((vh * 0.6 - sr.top) / sr.height, 0, 1);
       steps.style.setProperty('--fill', f.toFixed(4));
-      stepItems.forEach(function (s) {
-        s.classList.toggle('is-on', s.getBoundingClientRect().top < vh * 0.6);
+      var lastOn = -1;
+      stepItems.forEach(function (s, i) {
+        var on = s.getBoundingClientRect().top < vh * 0.6;
+        s.classList.toggle('is-on', on);
+        if (on) lastOn = i;
       });
+      stepItems.forEach(function (s, i) { s.classList.toggle('is-current', i === lastOn); });
+    }
+
+    // experience: grow the line and light up each job as it passes
+    if (timeline) {
+      var tr = timeline.getBoundingClientRect();
+      timeline.style.setProperty('--fill', clamp((vh * 0.65 - tr.top) / tr.height, 0, 1).toFixed(4));
+      jobItems.forEach(function (jb) { jb.classList.toggle('is-on', jb.getBoundingClientRect().top + 30 < vh * 0.65); });
     }
 
     // screenshots: tilt + scale up into place
@@ -201,6 +206,78 @@
   }, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---------- Work list: select a project to preview it ---------- */
+  var pls = $$('.pl');
+  var pv = $('.pv-inner');
+  var wide = window.matchMedia('(min-width: 981px)');
+  function showProject(li, toggle) {
+    var already = li.classList.contains('is-active');
+    if (toggle && already && !wide.matches) {
+      li.classList.remove('is-active');
+      $('.pl-row', li).setAttribute('aria-expanded', 'false');
+      return;
+    }
+    pls.forEach(function (x) {
+      var on = x === li;
+      x.classList.toggle('is-active', on);
+      $('.pl-row', x).setAttribute('aria-expanded', String(on));
+    });
+    if (pv && (!already || !pv.firstChild)) {
+      pv.innerHTML = $('.pl-detail-inner', li).innerHTML;
+      $$('img', pv).forEach(function (im) { im.loading = 'eager'; });
+      pv.classList.remove('swap'); void pv.offsetWidth; pv.classList.add('swap');
+    }
+  }
+  if (pls.length) {
+    pls.forEach(function (li) {
+      var row = $('.pl-row', li);
+      row.addEventListener('click', function () { showProject(li, true); });
+      if (finePointer) row.addEventListener('pointerenter', function () { if (wide.matches) showProject(li); });
+      row.addEventListener('focus', function () { if (wide.matches) showProject(li); });
+    });
+    showProject($('.pl.is-active') || pls[0]);
+    // the panel is decorative for screen readers; keyboard users get the row + panel link via the list
+  }
+
+  /* ---------- Services light up one by one while in view ---------- */
+  var services = $$('.service');
+  if (services.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var lit = -1, litTimer = null, paused = false;
+    var step = function () {
+      if (paused) return;
+      services.forEach(function (s) { s.classList.remove('is-lit'); });
+      lit = (lit + 1) % services.length;
+      services[lit].classList.add('is-lit');
+    };
+    services.forEach(function (s) {
+      s.addEventListener('pointerenter', function () { paused = true; services.forEach(function (x) { x.classList.remove('is-lit'); }); });
+      s.addEventListener('pointerleave', function () { paused = false; });
+    });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !litTimer) { step(); litTimer = setInterval(step, 1600); }
+        else if (!e.isIntersecting && litTimer) {
+          clearInterval(litTimer); litTimer = null; lit = -1;
+          services.forEach(function (s) { s.classList.remove('is-lit'); });
+        }
+      });
+    }, { threshold: 0.35 }).observe($('.services'));
+  }
+
+  /* ---------- Education & training replay every time they come into view ---------- */
+  var eduCards = $$('.edu-card, .training');
+  if (eduCards.length && 'IntersectionObserver' in window) {
+    var eduIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.35) e.target.classList.add('play');
+        else if (!e.isIntersecting) e.target.classList.remove('play');
+      });
+    }, { threshold: [0, 0.35] });
+    eduCards.forEach(function (el) { eduIO.observe(el); });
+  } else {
+    eduCards.forEach(function (el) { el.classList.add('play'); });
+  }
 
   /* ---------- "Start a project" jumps to the form and focuses it ---------- */
   $$('.js-start').forEach(function (a) {
