@@ -224,7 +224,8 @@
       $('.pl-row', x).setAttribute('aria-expanded', String(on));
     });
     if (pv && (!already || !pv.firstChild)) {
-      pv.innerHTML = $('.pl-detail-inner', li).innerHTML;
+      // SVG ids must be unique: the source copy sits inside a hidden element
+      pv.innerHTML = $('.pl-detail-inner', li).innerHTML.replace(/id="clip-/g, 'id="pv-clip-').replace(/url\(#clip-/g, 'url(#pv-clip-');
       $$('img', pv).forEach(function (im) { im.loading = 'eager'; });
       pv.classList.remove('swap'); void pv.offsetWidth; pv.classList.add('swap');
     }

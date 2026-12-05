@@ -307,7 +307,7 @@ svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; s
 
 /* ---------- About: scroll-scrubbed text ---------- */
 .scrub-text {
-  font-size: clamp(22px, 2.7vw, 32px);
+  font-size: clamp(26px, 3.4vw, 40px);
   font-weight: 600;
   line-height: 1.38;
   letter-spacing: -.022em;
@@ -1104,4 +1104,78 @@ a.pcard-link:hover .pcard-media img { transform: scale(1.06); }
 html:not(.js) .pl-detail { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) {
   .pl-detail, .pv-inner.swap, .pv-inner.swap .pl-media, .pl-status.s-live::before { transition: none; animation: none; }
+}
+
+/* =========================================================
+   Labels + illustrations for projects without screenshots
+   ========================================================= */
+.pl-status.s-client { color: var(--text-2); }
+.pl-status.s-personal { color: #bf5af2; background: color-mix(in srgb, #bf5af2 13%, transparent) !important; }
+.pl-status.s-personal::before { opacity: 1; }
+
+.pl-art-ill { padding: 0; display: block; background: var(--art, linear-gradient(135deg, #1f3a66, #0c1a33)); }
+.pl-art-ill svg { display: block; width: 100%; height: 100%; }
+.pl-art-ill .ln { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pl-art-ill .soft { stroke: rgba(255,255,255,.4); }
+.art-tank     { --art: linear-gradient(135deg, #0b4a73, #04182a); }
+.art-cabinet  { --art: linear-gradient(135deg, #343a46, #111318); }
+.art-scada    { --art: linear-gradient(135deg, #0f5a52, #04201d); }
+.art-billing  { --art: linear-gradient(135deg, #4b3480, #170e2e); }
+.art-store    { --art: linear-gradient(135deg, #8a2f52, #2a0c19); }
+.art-bootcamp { --art: linear-gradient(135deg, #1f4f9c, #0a1a3a); }
+.art-hr       { --art: linear-gradient(135deg, #2c6b45, #0b2416); }
+.art-cv       { --art: linear-gradient(135deg, #8a6a1f, #2a1f08); }
+.art-taste    { --art: linear-gradient(135deg, #9c5224, #2e1508); }
+
+/* tank */
+.tank-level { animation: tankLevel 6s ease-in-out infinite; }
+.tank-wave { animation: wave 2.4s linear infinite; }
+.gauge-needle { transform-origin: 252px 92px; animation: needle 6s ease-in-out infinite; }
+@keyframes tankLevel { 0%, 100% { transform: translateY(18px); } 50% { transform: translateY(-34px); } }
+@keyframes wave { to { transform: translateX(-60px); } }
+@keyframes needle { 0%, 100% { transform: rotate(-60deg); } 50% { transform: rotate(55deg); } }
+/* cabinet */
+.led { fill: #30d158; animation: led 1.8s calc(var(--i) * .27s) steps(1) infinite; }
+.led-b { fill: #ff9f0a; animation-duration: 2.6s; }
+.drawer { animation: drawer 5s ease-in-out infinite; }
+@keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+@keyframes drawer { 0%, 35%, 100% { transform: translateX(0); } 50%, 80% { transform: translateX(46px); } }
+/* scada */
+.flow { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-dasharray: 4 9; animation: flow 1.2s linear infinite; }
+.node { fill: #04201d; stroke: #64d2ff; stroke-width: 2.2; transform-box: fill-box; transform-origin: center; animation: nodePulse 2.4s calc(var(--i) * .6s) ease-in-out infinite; }
+@keyframes flow { to { stroke-dashoffset: -26; } }
+@keyframes nodePulse { 0%, 100% { transform: scale(1); fill: #04201d; } 20% { transform: scale(1.35); fill: #64d2ff; } }
+/* shared: lines that "type" in */
+.type { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 4; stroke-linecap: round; transform-box: fill-box; transform-origin: left; animation: typeIn 4s calc(var(--i) * .3s) ease-out infinite; }
+@keyframes typeIn { 0% { transform: scaleX(0); } 25%, 85% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+/* billing */
+.coin { animation: coin 2.2s ease-in-out infinite; }
+.tick { fill: none; stroke: #30d158; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 44; animation: tick 4s ease-out infinite; }
+@keyframes coin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes tick { 0%, 40% { stroke-dashoffset: 44; } 60%, 100% { stroke-dashoffset: 0; } }
+/* store */
+.card-tap { animation: cardTap 3.2s ease-in-out infinite; }
+.spark { fill: none; stroke: #ffd60a; stroke-width: 2.4; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: spark 3.2s calc(var(--i) * .5s) ease-in-out infinite; }
+@keyframes cardTap { 0%, 100% { transform: translate(0, 0) rotate(0); } 45%, 60% { transform: translate(-40px, 22px) rotate(-12deg); } }
+@keyframes spark { 0%, 100% { transform: scale(0); opacity: 0; } 50% { transform: scale(1.2); opacity: 1; } }
+/* bootcamp */
+.check { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 2; animation: checkFill 4.5s calc(var(--i) * .8s) ease-out infinite; }
+.check-mark { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; animation: checkDraw 4.5s calc(var(--i) * .8s) ease-out infinite; }
+.cap { fill: none; stroke: #ffd60a; stroke-width: 2.2; stroke-linejoin: round; animation: coin 3s ease-in-out infinite; }
+@keyframes checkFill { 0%, 15% { fill: transparent; stroke: rgba(255,255,255,.4); } 25%, 90% { fill: #30d158; stroke: #30d158; } 100% { fill: transparent; } }
+@keyframes checkDraw { 0%, 18% { stroke-dashoffset: 20; } 30%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 20; } }
+/* hr */
+.draw { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 2; stroke-dasharray: 260; animation: drawLine 5s ease-out infinite; }
+.person { transform-box: fill-box; transform-origin: center; animation: personPop 5s calc(var(--i) * .35s) ease-out infinite; }
+@keyframes drawLine { 0% { stroke-dashoffset: 260; } 35%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes personPop { 0% { transform: scale(0); opacity: 0; } 12%, 90% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+/* cv */
+.pen { fill: none; stroke: #ffd60a; stroke-width: 2.2; stroke-linejoin: round; animation: pen 4s ease-in-out infinite; }
+@keyframes pen { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-16px, -20px); } }
+/* taste */
+.steam { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 2.4; stroke-linecap: round; animation: steam 3s calc(var(--i) * .5s) ease-in-out infinite; }
+@keyframes steam { 0% { transform: translateY(10px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-art-ill * { animation: none !important; }
 }
