@@ -120,7 +120,28 @@
   var stepItems = $$('.step');
 
   /* ---------- Featured screenshots tilt-in ---------- */
-  var browsers = $$('.feature .browser');
+  var browsers = $$('.feature .browser, .shots .browser');
+
+  /* ---------- Hero showcase: fan out, follow the pointer, lift on scroll ---------- */
+  var showcase = $('.showcase');
+  var stage = $('.showcase-stage');
+  if (showcase) {
+    var openShowcase = function () { showcase.classList.add('is-open'); };
+    if (reduceMotion) openShowcase(); else setTimeout(openShowcase, 900);
+    if (finePointer && !reduceMotion) {
+      var hero = $('.hero');
+      hero.addEventListener('pointermove', function (e) {
+        var px = e.clientX / window.innerWidth - 0.5;
+        var py = e.clientY / window.innerHeight - 0.5;
+        stage.style.setProperty('--ty', (px * 10).toFixed(2) + 'deg');
+        stage.style.setProperty('--tx', (-py * 8).toFixed(2) + 'deg');
+      });
+      hero.addEventListener('pointerleave', function () {
+        stage.style.setProperty('--ty', '0deg');
+        stage.style.setProperty('--tx', '0deg');
+      });
+    }
+  }
 
   /* ---------- One rAF-throttled scroll handler for all scroll effects ---------- */
   var header = $('.site-header');
@@ -145,6 +166,7 @@
       heroContent.style.transform = 'translateY(' + (h * 80) + 'px) scale(' + (1 - h * 0.06) + ')';
       heroContent.style.opacity = String(1 - h * 1.1);
     }
+    if (stage && y < vh * 1.5) stage.style.setProperty('--lift', (-y * 0.06).toFixed(1) + 'px');
 
     // about: words light up as the paragraph crosses the viewport
     if (scrubWords.length) {
@@ -179,6 +201,19 @@
   }, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---------- "Start a project" jumps to the form and focuses it ---------- */
+  $$('.js-start').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = $('#contact');
+      var field = $('#cf-name');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', '#contact');
+      if (field) setTimeout(function () { field.focus({ preventScroll: true }); }, reduceMotion ? 0 : 700);
+    });
+  });
 
   /* ---------- Spotlight hover on cards ---------- */
   if (finePointer) {

@@ -68,7 +68,7 @@
 
     <!-- ===== Hero ===== -->
     <section class="hero">
-      <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="hero-grid" aria-hidden="true"></div>
 
       <div class="container hero-content">
         <p class="hero-kicker intro" style="--d:0">Freelance Full Stack Developer</p>
@@ -91,18 +91,27 @@
           <br class="br-desk">from the first requirement to launch day.
         </p>
         <div class="hero-links intro" style="--d:5">
-          <a href="mailto:shahedaltrakiah@gmail.com?subject=New%20project" class="btn btn-primary magnetic">Start a project</a>
+          <a href="#contact" class="btn btn-primary magnetic js-start">Start a project</a>
           <a href="#work" class="link-chevron">See my work</a>
           <a href="assets/Shahed-Altarakieh-CV.pdf" class="link-chevron" download>Download CV</a>
         </div>
       </div>
 
+      <a class="showcase intro" style="--d:6" href="#work" aria-label="See selected projects">
+        <div class="showcase-stage">
+          <figure class="sc-card" style="--x:-70%;--z:-340px;--ry:30deg;--zi:1"><img src="assets/img/work/talent.webp" alt="" width="1440" height="810"></figure>
+          <figure class="sc-card" style="--x:70%;--z:-340px;--ry:-30deg;--zi:1"><img src="assets/img/work/lms.webp" alt="" width="1440" height="810"></figure>
+          <figure class="sc-card" style="--x:-38%;--z:-150px;--ry:18deg;--zi:2"><img src="assets/img/work/marsa.webp" alt="" width="1440" height="810"></figure>
+          <figure class="sc-card" style="--x:38%;--z:-150px;--ry:-18deg;--zi:2"><img src="assets/img/work/nasaq.webp" alt="" width="1440" height="810"></figure>
+          <figure class="sc-card sc-front" style="--x:0%;--z:0px;--ry:0deg;--zi:3"><img src="assets/img/work/osos.webp" alt="" width="1440" height="810"></figure>
+        </div>
+      </a>
+
       <div class="container">
         <dl class="hero-facts">
-          <div class="intro" style="--d:6"><dt>Now</dt><dd><span class="live-dot" aria-hidden="true"></span>Open for freelance projects</dd></div>
-          <div class="intro" style="--d:7"><dt>Recently shipped</dt><dd>Osos — SaaS for NGOs</dd></div>
-          <div class="intro" style="--d:8"><dt>Previously</dt><dd>Israr Engineering</dd></div>
-          <div class="intro" style="--d:9"><dt>Based in</dt><dd>Amman, Jordan</dd></div>
+          <div class="intro" style="--d:8"><dt>Now</dt><dd><span class="live-dot" aria-hidden="true"></span>Open for freelance projects</dd></div>
+          <div class="intro" style="--d:9"><dt>Focus</dt><dd>SaaS &amp; web platforms</dd></div>
+          <div class="intro" style="--d:10"><dt>Based in</dt><dd>Amman, Jordan</dd></div>
         </dl>
       </div>
     </section>
@@ -484,16 +493,34 @@
 
         <div class="edu">
           <div class="edu-card reveal">
-            <p class="project-kind">Education · 2020 — 2024</p>
+            <div class="edu-head">
+              <span class="edu-icon edu-icon-grad" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11v4.6c0 1.5 2.7 2.9 6 2.9s6-1.4 6-2.9V11"/><path d="M22 9v5.5"/><circle cx="22" cy="15.6" r=".9" fill="currentColor"/></svg>
+                <span class="confetti"><i style="--a:10deg"></i><i style="--a:55deg"></i><i style="--a:100deg"></i><i style="--a:145deg"></i><i style="--a:190deg"></i><i style="--a:235deg"></i><i style="--a:280deg"></i><i style="--a:325deg"></i></span>
+              </span>
+              <p class="edu-label">Education</p>
+            </div>
             <h3>B.Sc. Computer Information Systems</h3>
-            <p>The University of Jordan</p>
+            <p class="edu-school">The University of Jordan</p>
+            <div class="edu-years" aria-label="2020 to 2024">
+              <span>2020</span><span class="edu-bar" aria-hidden="true"><i></i></span><span>2024</span>
+            </div>
+            <p class="edu-grad">Graduated</p>
           </div>
-          <ul class="courses reveal">
-            <li><span><strong>Full-Stack Development Bootcamp</strong> Simplon.co &amp; PSUT</span><span class="when">2024 — 2025</span></li>
-            <li><span><strong>Full Stack Web Development</strong> Dot Jordan</span><span class="when">2023</span></li>
-            <li><span><strong>UI/UX Design</strong> The Hope International</span><span class="when">2022 — 2023</span></li>
-            <li><span><strong>Advanced Python Program</strong> Dot Jordan</span><span class="when">2021</span></li>
-          </ul>
+          <div class="training reveal">
+            <div class="edu-head">
+              <span class="edu-icon edu-icon-cert" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path class="cert-check" d="m9.4 9 1.8 1.8 3.4-3.4"/><path d="M8.6 13.9 7.5 21l4.5-2.5 4.5 2.5-1.1-7.1"/></svg>
+              </span>
+              <p class="edu-label">Training</p>
+            </div>
+            <ol class="courses">
+              <li style="--i:0"><span class="course-dot" aria-hidden="true"></span><span><strong>Full-Stack Development Bootcamp</strong> Simplon.co &amp; PSUT</span><span class="when">2024 — 2025</span></li>
+              <li style="--i:1"><span class="course-dot" aria-hidden="true"></span><span><strong>Full Stack Web Development</strong> Dot Jordan</span><span class="when">2023</span></li>
+              <li style="--i:2"><span class="course-dot" aria-hidden="true"></span><span><strong>UI/UX Design</strong> The Hope International</span><span class="when">2022 — 2023</span></li>
+              <li style="--i:3"><span class="course-dot" aria-hidden="true"></span><span><strong>Advanced Python Program</strong> Dot Jordan</span><span class="when">2021</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
