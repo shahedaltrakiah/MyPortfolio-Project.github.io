@@ -83,7 +83,7 @@
     var track = $('.rotator-track', rotator);
     var items = $$('span', track);
     var idx = 0;
-    var fit = function () { rotator.style.width = items[idx].offsetWidth + 'px'; };
+    var fit = function () { if (items[idx]) rotator.style.width = items[idx].offsetWidth + 'px'; };
     fit();
     window.addEventListener('resize', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
@@ -120,7 +120,7 @@
   var stepItems = $$('.step');
 
   /* ---------- Featured screenshots tilt-in ---------- */
-  var browsers = $$('.browser');
+  var browsers = $$('.feature .browser');
 
   /* ---------- One rAF-throttled scroll handler for all scroll effects ---------- */
   var header = $('.site-header');
@@ -240,6 +240,65 @@
           }
         });
       });
+    });
+  }
+
+  /* ---------- Contact form (FormSubmit: emails each submission, no backend needed) ---------- */
+  var form = $('#contact-form');
+  if (form) {
+    var status = $('#form-status');
+    var submitBtn = $('button[type=submit]', form);
+    var rules = {
+      name: function (v) { return v ? '' : 'Please enter your name.'; },
+      email: function (v) {
+        if (!v) return 'Please enter your email.';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'That email doesn’t look right — e.g. name@example.com.';
+      },
+      service: function (v) { return v ? '' : 'Please choose what you need.'; },
+      message: function (v) { return v ? '' : 'Please tell me a little about the project.'; }
+    };
+    var validate = function (el) {
+      var msg = rules[el.name]((el.value || '').trim());
+      var err = document.getElementById(el.id + '-err');
+      err.textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) el.setAttribute('aria-describedby', err.id); else el.removeAttribute('aria-describedby');
+      return !msg;
+    };
+    Object.keys(rules).forEach(function (n) {
+      var el = form.elements[n];
+      el.addEventListener('blur', function () { if (el.value) validate(el); });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () {
+        if (el.getAttribute('aria-invalid') === 'true' || el.tagName === 'SELECT') validate(el);
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var firstBad = null;
+      Object.keys(rules).forEach(function (n) { if (!validate(form.elements[n]) && !firstBad) firstBad = form.elements[n]; });
+      if (firstBad) { firstBad.focus(); return; }
+
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+      submitBtn.disabled = true;
+
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'Failed'); }); })
+        .then(function () {
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = 'Thank you! Your message is on its way — I’ll get back to you soon.';
+        })
+        .catch(function () {
+          status.className = 'form-status err';
+          status.innerHTML = 'Something went wrong. Please email me directly at <a href="mailto:shahedaltrakiah@gmail.com">shahedaltrakiah@gmail.com</a>.';
+        })
+        .then(function () { submitBtn.disabled = false; });
     });
   }
 
