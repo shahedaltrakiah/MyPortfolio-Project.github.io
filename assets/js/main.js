@@ -10,17 +10,21 @@
 
   /* ---------- Theme toggle ---------- */
   var themeBtn = $('#theme-toggle');
-  function setTheme(t) {
+  /* Follows the device setting; a manual switch lasts for this visit only. */
+  var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+  function setTheme(t, remember) {
     root.setAttribute('data-theme', t);
-    localStorage.setItem('theme', t);
+    if (remember) sessionStorage.setItem('theme', t);
     var meta = $('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'dark' ? '#000000' : '#fbfbfd');
     themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
   setTheme(root.getAttribute('data-theme') || 'light');
   themeBtn.addEventListener('click', function () {
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
   });
+  var onScheme = function (e) { if (!sessionStorage.getItem('theme')) setTheme(e.matches ? 'dark' : 'light'); };
+  if (darkMq.addEventListener) darkMq.addEventListener('change', onScheme); else darkMq.addListener(onScheme);
 
   /* ---------- Mobile menu ---------- */
   var menuBtn = $('#menu-toggle');

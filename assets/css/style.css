@@ -1231,3 +1231,15 @@ html:not(.js) .pl-detail { grid-template-rows: 1fr; }
 .gallery-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.5); transition: width .4s var(--ease-out), background-color .4s; }
 .gallery-dots i.is-on { width: 18px; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
+
+/* ---------- Form result: a clear card with an animated check / cross ---------- */
+.form-status.ok, .form-status.err { display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; border-radius: 16px; font-weight: 500; line-height: 1.4; animation: status-in .5s var(--ease-out) both; }
+.form-status.ok { background: rgba(52, 199, 89, .12); border: 1px solid rgba(52, 199, 89, .35); }
+.form-status.err { background: rgba(255, 59, 48, .10); border: 1px solid rgba(255, 59, 48, .3); }
+.form-status.ok::before, .form-status.err::before { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background-repeat: no-repeat; background-position: center; background-size: 16px; animation: status-pop .6s .1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.form-status.ok::before { background-color: #34c759; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E"); }
+.form-status.err::before { background-color: #ff3b30; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E"); }
+.form-status a { color: inherit; text-decoration: underline; }
+@keyframes status-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes status-pop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .form-status.ok, .form-status.err, .form-status::before { animation: none; } }
