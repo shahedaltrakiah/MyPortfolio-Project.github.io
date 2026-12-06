@@ -408,6 +408,49 @@
       });
     });
 
+    /* Success scene: a paper plane flies its trail, lands as a check, sparks burst. */
+    var showSent = function (who) {
+      var prev = form.querySelector('.sent'); if (prev) prev.remove();
+      var sparks = '';
+      for (var i = 0; i < 16; i++) {
+        sparks += '<i style="--a:' + (i * 22.5 + (i % 2 ? 8 : 0)) + 'deg;--d:' + (i % 2 ? 62 : 92) + 'px;--c:' + ['#0071e3', '#8e5cff', '#ff6a3d', '#30d158'][i % 4] + '"></i>';
+      }
+      var trail = 'M18 132 C 62 128, 70 46, 116 58 S 196 104, 222 26';
+      var box = document.createElement('div');
+      box.className = 'sent';
+      box.setAttribute('role', 'status');
+      box.innerHTML =
+        '<div class="sent-stage" aria-hidden="true">' +
+          '<svg class="sent-art" viewBox="0 0 240 160">' +
+            '<defs><linearGradient id="sent-g" x1="0" x2="1"><stop offset="0" stop-color="#0071e3"/><stop offset=".5" stop-color="#8e5cff"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs>' +
+            '<path class="sent-trail" pathLength="1" d="' + trail + '"/>' +
+            '<g class="sent-plane"><g transform="translate(-13 -11)"><path d="M0 10 L26 0 L18 22 L12 14 Z" fill="url(#sent-g)"/><path d="M12 14 L26 0 L8 12 Z" fill="#fff" opacity=".55"/></g>' +
+              '<animateMotion dur="1.15s" begin="indefinite" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1" path="' + trail + '"/></g>' +
+            '<circle class="sent-ring" cx="120" cy="80" r="34" pathLength="1"/>' +
+            '<path class="sent-check" pathLength="1" d="M104 81 l11 11 22 -24"/>' +
+          '</svg>' +
+          '<div class="sent-sparks">' + sparks + '</div>' +
+        '</div>' +
+        '<h3 class="sent-title">Message sent<span>.</span></h3>' +
+        '<p class="sent-text">' + (who ? 'Thanks, ' + who.replace(/[<>&"]/g, '') + ' — ' : 'Thank you — ') + 'it’s in my inbox. I’ll reply within a day with next steps.</p>' +
+        '<button type="button" class="sent-again">Send another message</button>';
+      form.appendChild(box);
+      form.classList.add('is-sent');
+      var motion = box.querySelector('animateMotion');
+      requestAnimationFrame(function () {
+        box.classList.add('go');
+        if (motion && motion.beginElement && !reduceMotion) motion.beginElement();
+      });
+      var again = box.querySelector('.sent-again');
+      again.addEventListener('click', function () {
+        form.classList.remove('is-sent');
+        box.classList.add('bye');
+        setTimeout(function () { box.remove(); }, 450);
+        form.elements.name.focus();
+      });
+      setTimeout(function () { again.focus({ preventScroll: true }); }, 1900);
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var firstBad = null;
@@ -425,9 +468,11 @@
       })
         .then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw new Error(d.message || 'Failed'); }); })
         .then(function () {
+          var who = (form.elements.name.value || '').trim().split(/\s+/)[0];
           form.reset();
-          status.className = 'form-status ok';
-          status.textContent = 'Thank you! Your message is on its way — I’ll get back to you soon.';
+          status.className = 'form-status';
+          status.textContent = '';
+          showSent(who);
         })
         .catch(function () {
           status.className = 'form-status err';
