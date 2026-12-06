@@ -1378,3 +1378,44 @@ html:not(.js) .pl-detail { grid-template-rows: 1fr; }
 [data-theme="dark"] .s-github { --brand: #f0f6fc; }
 [data-theme="dark"] .s-github:hover, [data-theme="dark"] .s-github:focus-visible { color: #0d1117; }
 [data-theme="dark"] .s-linkedin { --brand: #3d95f0; }
+
+
+/* ---------- Social icons v3: one line set, neutral tiles, brand on hover ---------- */
+.social-link { color: var(--brand); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.social-link svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.social-link svg .dot { fill: currentColor; stroke-width: 2.2; }
+.social-link svg .fill { fill: currentColor; stroke: none; }
+.s-github { --brand: var(--text); }
+[data-theme="dark"] .s-github { --brand: #f5f5f7; }
+.social-link:hover, .social-link:focus-visible { color: #fff; background: var(--brand); box-shadow: 0 14px 28px -10px var(--brand); }
+.s-github:hover, .s-github:focus-visible { color: var(--bg); }
+
+/* ---------- CV chip ---------- */
+.cv-chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 7px 8px 7px 12px; border-radius: 16px;
+  color: var(--text); background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow .4s var(--ease-out), transform .4s var(--ease-out);
+}
+.cv-chip:hover, .cv-chip:focus-visible { text-decoration: none; transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, var(--line)), 0 14px 30px -16px var(--accent); }
+.cv-doc {
+  position: relative; width: 22px; height: 28px; border-radius: 3px 8px 3px 3px;
+  background: linear-gradient(160deg, #8e5cff, #0071e3);
+  display: grid; align-content: end; gap: 2.5px; padding: 0 5px 6px;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.cv-doc::before { content: ""; position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-radius: 0 8px 0 3px; background: rgba(255, 255, 255, .45); }
+.cv-doc i { display: block; height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .85); }
+.cv-doc i:nth-child(2) { width: 75%; }
+.cv-doc i:nth-child(3) { width: 50%; }
+.cv-chip:hover .cv-doc { transform: rotate(-8deg) translateY(-2px); }
+.cv-text { display: grid; line-height: 1.15; text-align: left; }
+.cv-text strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.cv-text small { font-size: 12px; color: var(--text-2); }
+.cv-dl { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--chip); color: var(--link); overflow: hidden; transition: background-color .3s, color .3s; }
+.cv-dl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cv-chip:hover .cv-dl { background: var(--accent); color: #fff; }
+.cv-chip:hover .cv-dl svg { animation: cv-drop .9s var(--ease-out) infinite; }
+@keyframes cv-drop { 0% { transform: translateY(-14px); opacity: 0; } 40% { transform: none; opacity: 1; } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cv-chip:hover .cv-dl svg { animation: none; } }
