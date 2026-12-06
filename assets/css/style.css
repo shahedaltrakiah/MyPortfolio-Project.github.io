@@ -1181,3 +1181,33 @@ html:not(.js) .pl-detail { grid-template-rows: 1fr; }
   .pl-art-ill * { animation: none !important; }
 }
 .art-drivers  { --art: linear-gradient(135deg, #1f5c73, #061e28); }
+
+/* =========================================================
+   Contact — social icons
+   ========================================================= */
+.social { display: flex; gap: 14px; margin-top: 28px; }
+.social-link {
+  position: relative;
+  display: grid; place-items: center;
+  width: 54px; height: 54px; border-radius: 16px;
+  color: var(--text); background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: transform .45s var(--ease-out), background-color .35s, color .35s, box-shadow .45s var(--ease-out);
+}
+.social-link svg { width: 24px; height: 24px; fill: currentColor; transition: transform .45s var(--ease-out); }
+.social-link:hover, .social-link:focus-visible { text-decoration: none; color: #fff; background: var(--brand); transform: translateY(-5px); box-shadow: 0 14px 28px -10px var(--brand); }
+.social-link:hover svg { transform: scale(1.1) rotate(-6deg); }
+.social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.s-linkedin { --brand: #0a66c2; }
+.s-github   { --brand: #24292f; }
+[data-theme="dark"] .s-github { --brand: #6e7681; }
+.s-whatsapp { --brand: #25d366; }
+.social-link::after {
+  content: attr(data-label);
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: var(--bg); background: var(--text);
+  opacity: 0; transform: translate(-50%, -4px); pointer-events: none;
+  transition: opacity .25s, transform .3s var(--ease-out);
+}
+.social-link:hover::after, .social-link:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
