@@ -1443,3 +1443,30 @@ html:not(.js) .hero-title .word { animation: sheen 9s linear infinite; }
   .cv-card-actions { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .cv-btn:hover svg { animation: none; } }
+
+/* ---------- Project highlights under the description ---------- */
+.pl-points { display: grid; gap: 7px; margin-top: 14px; }
+.pl-points li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.4; color: var(--text); }
+.pl-points li::before {
+  content: ""; position: absolute; left: 2px; top: .38em; width: 12px; height: 12px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230071e3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 6.2l1.8 1.8 3.4-3.8'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+[data-theme="dark"] .pl-points li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%232997ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.4 6.2l1.8 1.8 3.4-3.8'/%3E%3C/svg%3E"); }
+.pv-inner .pl-points li { animation: point-in .5s var(--ease-out) both; }
+.pv-inner .pl-points li:nth-child(2) { animation-delay: .06s; }
+.pv-inner .pl-points li:nth-child(3) { animation-delay: .12s; }
+@keyframes point-in { from { opacity: 0; transform: translateX(-6px); } }
+@media (prefers-reduced-motion: reduce) { .pv-inner .pl-points li { animation: none; } }
+/* shorter laptop screens: keep the sticky preview inside the window */
+@media (min-width: 981px) and (max-height: 860px) {
+  .pv-inner .tech { display: none; }
+  .pv-inner .pl-info { padding-top: 14px; }
+  .pv-inner .pl-info h3 { margin-top: 8px; font-size: 24px; }
+  .pv-inner .pl-desc { font-size: 15px; margin-top: 6px; }
+  .pv-inner .pl-points { gap: 4px; margin-top: 10px; }
+  .pv-inner .pl-points li { font-size: 14px; }
+  .pv-inner .btn { margin-top: 14px; }
+}
+@media (min-width: 981px) and (max-height: 760px) {
+  .pv-inner .pl-media { max-width: 78%; margin-inline: auto; }
+}
