@@ -241,6 +241,24 @@
     // the panel is decorative for screen readers; keyboard users get the row + panel link via the list
   }
 
+  /* ---------- Screenshot galleries: cycle while visible, pause on hover ---------- */
+  if (!reduceMotion) {
+    setInterval(function () {
+      $$('.gallery').forEach(function (g) {
+        if (!g.offsetParent || g.matches(':hover')) return;
+        var r = g.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        var imgs = $$('img', g), dots = $$('.gallery-dots i', g);
+        var cur = imgs.findIndex(function (im) { return im.classList.contains('is-on'); });
+        var next = (cur + 1) % imgs.length;
+        imgs.forEach(function (im) { im.classList.remove('is-out'); });
+        if (cur > -1) { imgs[cur].classList.remove('is-on'); imgs[cur].classList.add('is-out'); }
+        imgs[next].classList.add('is-on');
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === next); });
+      });
+    }, 2600);
+  }
+
   /* ---------- Services light up one by one while in view ---------- */
   var services = $$('.service');
   if (services.length && !reduceMotion && 'IntersectionObserver' in window) {
