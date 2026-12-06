@@ -46,9 +46,12 @@
   .tech { margin-top: 3px; font-size: 8.6pt; color: #0066cc; font-weight: 600; }
   .link { font-weight: 500; color: #0066cc; font-size: 8.8pt; }
 
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
-  .projects .item { margin-top: 0; }
-  .projects p { margin-top: 2px; color: #333336; }
+  .projects { display: block; }
+  .pj { margin-top: 12px; padding-left: 11px; border-left: 2px solid #e8e8ed; }
+  .pj:first-child { margin-top: 2px; }
+  .pj .when a { color: #0066cc; text-decoration: none; }
+  .tags { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags span { padding: 1px 7px; border-radius: 99px; background: #f2f2f7; color: #424245; font-size: 8.2pt; font-weight: 500; }
 
   .two { display: block; }
   .more { margin-top: 10px; font-size: 9pt; color: #6e6e73; }
@@ -136,24 +139,36 @@
 <section style="break-before: page">
   <h2>Selected Projects</h2>
   <div class="projects">
-    <div class="item">
-      <h3>Osos — White-label donation SaaS</h3>
-      <p>Gives any NGO its own branded donation platform on its own domain or a subdomain, with one-time and monthly giving.</p>
+    <div class="item pj">
+      <div class="item-head"><h3>Osos <span>· White-label donation SaaS</span></h3><span class="when">Artikeys · <a href="https://ososai.it">ososai.it</a></span></div>
+      <ul>
+        <li>Gives any NGO its own branded donation website — colors, fonts, logo and domain — from a single codebase.</li>
+        <li>Zakat, Sadaqah, sponsorships and shares, one-time or monthly, with each charity’s data kept fully apart.</li>
+      </ul>
     </div>
-    <div class="item">
-      <h3>Nasaq — AI organizational-improvement platform</h3>
-      <p>Bilingual command center that turns field evidence into measurable improvement, with role-based workspaces, Lean Six Sigma delivery and a grounded AI assistant.</p>
-      <p class="tech">React · TypeScript · Express · PostgreSQL · Gemini</p>
+    <div class="item pj">
+      <div class="item-head"><h3>Nasaq <span>· AI organizational-improvement platform</span></h3><span class="when">Freelance · <a href="https://thenasaq.com">thenasaq.com</a></span></div>
+      <ul>
+        <li>Bilingual command center that turns field evidence into measurable improvement, with workspaces for leaders, consultants and employees.</li>
+        <li>Lean Six Sigma (DMAIC) delivery and an AI assistant that answers only from approved sources.</li>
+      </ul>
+      <p class="tags"><span>React</span><span>TypeScript</span><span>Express</span><span>PostgreSQL</span><span>Gemini</span></p>
     </div>
-    <div class="item">
-      <h3>White-label Learning Management System</h3>
-      <p>A learning platform any academy can brand as its own. Added an AI tutor, AI assignment grading, automatic captions, learning paths, skills tracking and at-risk learner analytics.</p>
-      <p class="tech">Laravel · PHP · MySQL · OpenAI</p>
+    <div class="item pj">
+      <div class="item-head"><h3>White-label LMS <span>· Learning platform</span></h3><span class="when">Freelance</span></div>
+      <ul>
+        <li>A learning platform any academy can brand as its own — video, live and text courses, quizzes and certificates.</li>
+        <li>Added an AI tutor, AI assignment grading, automatic captions, learning paths, skills tracking and at-risk learner analytics.</li>
+      </ul>
+      <p class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>OpenAI</span></p>
     </div>
-    <div class="item">
-      <h3>Raqeeb — Fleet-compliance SaaS</h3>
-      <p>For car-rental offices and large fleets: traffic violations imported from government Excel reports, plus vehicles, drivers, insurance and documents in one place.</p>
-      <p class="tech">Laravel · React · TypeScript · Filament</p>
+    <div class="item pj">
+      <div class="item-head"><h3>Raqeeb <span>· Fleet-compliance SaaS</span></h3><span class="when">Freelance</span></div>
+      <ul>
+        <li>For car-rental offices and large fleets: vehicles, drivers, insurance and documents in one place.</li>
+        <li>Traffic violations imported automatically from government Excel reports.</li>
+      </ul>
+      <p class="tags"><span>Laravel</span><span>React</span><span>TypeScript</span><span>Filament</span></p>
     </div>
   </div>
   <p class="more">More projects at <a href="https://shahedaltrakiah.github.io/MyPortfolio-Project.github.io/">shahedaltrakiah.github.io/MyPortfolio-Project.github.io</a></p>
