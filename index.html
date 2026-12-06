@@ -38,6 +38,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
 
+  <div class="nav-scrim" aria-hidden="true"></div>
+
   <!-- ===== Header ===== -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -50,6 +52,7 @@
           <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li class="nav-cta"><a href="#contact" class="js-start">Start a project<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         </ul>
       </nav>
 
@@ -59,7 +62,7 @@
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
         <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg>
         </button>
       </div>
     </div>
@@ -92,8 +95,10 @@
           <br class="br-desk">from the first requirement to launch day.
         </p>
         <div class="hero-links intro" style="--d:5">
-          <a href="#contact" class="btn btn-primary magnetic js-start">Start a project</a>
-          <a href="#work" class="link-chevron">See my work</a>
+          <div class="duo">
+            <a href="#contact" class="duo-main js-start">Start a project</a>
+            <a href="#work" class="duo-alt">or see my work first<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+          </div>
           <a href="assets/Shahed-Altarakieh-CV.pdf" class="link-chevron" download>Download CV</a>
         </div>
       </div>
@@ -733,6 +738,16 @@
           </ol>
           <aside class="pv" aria-label="Project preview" aria-live="polite"><div class="pv-inner"></div></aside>
         </div>
+
+        <a href="#contact" class="next-up js-start reveal">
+          <span class="next-num" aria-hidden="true">22</span>
+          <span class="next-copy">
+            <span class="next-kicker">Next on this list</span>
+            <span class="next-title">Your project<span class="next-caret" aria-hidden="true"></span></span>
+            <span class="next-sub">Seen something you like? Tell me what you want to build — I’ll reply within a day.</span>
+          </span>
+          <span class="next-btn">Start a project<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
       </div>
     </section>
 

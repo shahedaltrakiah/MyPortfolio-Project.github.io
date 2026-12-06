@@ -29,17 +29,26 @@
   /* ---------- Mobile menu ---------- */
   var menuBtn = $('#menu-toggle');
   var nav = $('#nav');
+  var scrim = $('.nav-scrim');
   function closeMenu() {
     nav.classList.remove('is-open');
+    document.body.classList.remove('menu-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Open menu');
   }
   menuBtn.addEventListener('click', function () {
     var open = nav.classList.toggle('is-open');
+    document.body.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   });
   nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+  if (scrim) scrim.addEventListener('click', closeMenu);
+  window.addEventListener('resize', function () { if (window.innerWidth > 834 && nav.classList.contains('is-open')) closeMenu(); });
+
+  /* "Your project" card always shows the next number in the list */
+  var nextNum = $('.next-num');
+  if (nextNum) nextNum.textContent = String($$('.plist > li').length + 1);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); }
   });
