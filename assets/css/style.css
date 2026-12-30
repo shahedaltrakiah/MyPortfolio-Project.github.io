@@ -791,7 +791,7 @@ a.shot-link:hover { text-decoration: none; transform: translateY(-6px); box-shad
           mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .showreel:hover { text-decoration: none; }
-.showreel-track { display: flex; width: max-content; animation: reel 60s linear infinite; }
+.showreel-track { display: flex; width: max-content; animation: reel 72s linear infinite; }
 .showreel:hover .showreel-track { animation-play-state: paused; }
 .showreel-set { display: flex; gap: 20px; padding: 18px 10px 34px; }
 .reel-card {
